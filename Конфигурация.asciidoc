@@ -1,0 +1,63 @@
+Официальная документация по конфигурации OCLint находится https://oclint-docs.readthedocs.io/en/stable/howto/rcfile.html[здесь].
+
+Настраивать поведение OCLint можно двумя способами: файлы конфигурации и флаги.
+
+# Файлы конфигурации
+
+1. Системная конфигурация -- файл _/etc/oclint_. Имеет наименьший приоритет.
+2. Пользовательская конфигурация -- файл _~/.oclint_. Имеет больший приоритет.
+3. Конфигурация внутри проекта -- файл _.oclint_ в текущей директории. Имеет наибольший приоритет.
+
+Файлы конфигурации содержат в себе YAML. Например:
+```yaml
+rules:
+  - TooLongIfSequence
+rulePaths:
+  - /etc/rules
+rule-configurations:
+  - key: MAX_IF_SEQUENCE_LEN
+    value: 7
+output: oclint.xml
+report-type: xml
+```
+Опции:
+
+* rules -- список выбранных критериев.
+* disable-rules -- список исключенных критериев.
+* rulePaths -- список директорий с критериями (директорий, в которых OCLint ищет .so файлы критериев).
+* rule-configurations -- список пар ключ/значение. Настройка констант.
+* output -- имя файла, в который перенаправляется вывод.
+* report-type -- формат вывода. OCLint поддерживает json, xml, text, html, pmd, xcode.
+
+Остальные опции в рамках oclint_extensions неинтересны, но ознакомиться с ними можно https://oclint-docs.readthedocs.io/en/stable/howto/rcfile.html[здесь]
+ 
+# Флаги
+
+Того же самого можно добиться флагами:
+
+* `--rule=RuleName` -- выбрать правило.
+
+* `--disable-rule=RuleName` -- исключить правило. 
+
+* `-R=some/directory/` -- добавить директорию с критериями.
+
+* `--rc=KEY=VALUE` -- настройка констант.
+
+* `-o=output_file` -- перенаправить вывод в файл.
+
+* `--report-type=type` -- изменить формат вывода.
+
+# Критерии
+
+* TooLongIfSequence
+
+* TooComplexCondition
+
+* GotoStatement (Не наше, уже реализовано в OCLint)
+
+* MallocSizeof
+
+# Константы
+
+* MAX_IF_SEQUENCE_LEN: максимальное количество идущих подряд if. По умолчанию 5. Критерий TooLongIfSequence.
+* MAX_CONDITION_COMPLEXITY: максимальная "сложность" условия. Сложность условия &mdash; количество логичеких бинарных операций в нём. По умолчания 4. Критерий TooComplexCondition.
