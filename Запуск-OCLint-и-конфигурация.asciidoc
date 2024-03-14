@@ -1,8 +1,37 @@
+# Запуск
+
+## С помощью compile_commands.json
+
+```
+oclint [options] <source0> [... <sourceN>]
+```
+
+При таком запуске OCLint ищет `compile_commands.json`, после чего проверяет переданные ему файлы на ошибки.
+
+`compile_commands.json` содержит флаги сборки и прочую информацию для каждого из файлов `<source0>` ... `<sourceN>`. Это дает OCLint`у дополнительный контекст.
+В теории, наши критерии отлично работают и без всего этого контекста, но лишним не будет. Пример создания compile_commands находится в https://github.com/moevm/oclint_extensions/blob/new/examples/test-makefile.sh[test-makefile.sh]
+
+## Без compile_commands.json
+
+```
+oclint [options] <source0> [... <sourceN>] -- [flags]
+```
+
+`[flags]` - флаги, с которыми компилируются файлы `<source0>` ... `<sourceN>`. Можно не указывать. Тогда получится:
+
+```
+oclint [options] <source> [... <sourceN>] --
+```
+
+Пример в https://github.com/moevm/oclint_extensions/blob/new/examples/test-gcc.sh[test-gcc.sh]
+
+# Конфигурация
+
 Официальная документация по конфигурации OCLint находится https://oclint-docs.readthedocs.io/en/stable/howto/rcfile.html[здесь].
 
 Настраивать поведение OCLint можно двумя способами: файлы конфигурации и флаги.
 
-# Файлы конфигурации
+## Файлы конфигурации
 
 1. Системная конфигурация -- файл _/etc/oclint_. Имеет наименьший приоритет.
 2. Пользовательская конфигурация -- файл _~/.oclint_. Имеет больший приоритет.
@@ -31,7 +60,7 @@ report-type: xml
 
 Остальные опции в рамках oclint_extensions неинтересны, но ознакомиться с ними можно https://oclint-docs.readthedocs.io/en/stable/howto/rcfile.html[здесь]
  
-# Флаги
+## Флаги
 
 Того же самого можно добиться флагами:
 
@@ -47,7 +76,7 @@ report-type: xml
 
 * `--report-type=type` -- изменить формат вывода.
 
-# Критерии
+## Список критериев
 
 * TooLongIfSequence
 
@@ -57,7 +86,7 @@ report-type: xml
 
 * MallocSizeof
 
-# Константы
+## Список констант
 
 * MAX_IF_SEQUENCE_LEN: максимальное количество идущих подряд if. По умолчанию 5. Критерий TooLongIfSequence.
-* MAX_CONDITION_COMPLEXITY: максимальная "сложность" условия. Сложность условия &mdash; количество логичеких бинарных операций в нём. По умолчания 4. Критерий TooComplexCondition.
+* MAX_CONDITION_COMPLEXITY: максимальная "сложность" условия. Сложность условия &mdash; количество логичеких бинарных операций в нём. По умолчанию 4. Критерий TooComplexCondition.
